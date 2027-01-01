@@ -222,6 +222,9 @@ p, li { text-wrap: pretty; } [hidden] { display: none !important; } mark { backg
    ================================================================ */
 .ph { display: grid; place-items: center; width: 74px; height: 74px; margin-bottom: 20px; border-radius: 18px; background: var(--raise); color: var(--rain); font: 700 2rem var(--display); } .coins { color: var(--ink); font-variant-numeric: tabular-nums; } .meta { color: var(--soft); font-size: .9375rem; }
 
+.entry-get { display: flex; flex-wrap: wrap; gap: 10px; } @media (max-width: 600px) { .entry-get { width: 100%; } .entry-get .btn { flex: 1; justify-content: center; } }
+.entry-get .btn[data-folder] { flex: none; width: 3.25rem; padding-inline: 0; justify-content: center; } .entry-get [data-folder] svg { width: 1.35rem; height: 1.35rem; margin: 0; }
+.link-form { flex: 1 0 100%; display: grid; gap: 12px; padding: 6px 0 10px; } .link-form[hidden] { display: none; } .admin-list li > div:first-child { flex: 1 1 12rem; } .admin-list .row-go { display: flex; gap: 8px; }
 .log-tools { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; } .field-search { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; max-width: 420px; height: 3.125rem; padding: 0 16px; border-radius: 14px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); } .field-search:focus-within { box-shadow: inset 0 0 0 2px var(--rain); } .field-search svg { width: 1.25rem; color: var(--soft); } .field-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; } ::placeholder { color: var(--soft); opacity: .85; }
 .entry { display: grid; grid-template-columns: minmax(150px, .3fr) 1fr; gap: 18px 40px; padding: 44px 0; border-top: 1px solid var(--line); } .entry-side { position: sticky; top: 108px; align-self: start; display: grid; gap: 5px; justify-items: start; } .entry h2 { font-size: 2.25rem; } .entry h3 { font-size: 1.375rem; margin-bottom: 18px; } .entry time { color: var(--soft); } .entry li { max-width: 46em; }
 .tag { margin-top: 7px; padding: 3px 12px; border-radius: 99px; font-size: .875rem; font-weight: 600; background: rgb(105 221 255 / .13); color: var(--rain-hi); } .tag.is-fix { background: rgb(143 220 174 / .14); color: var(--leaf); } .tag.is-event, .tag.is-balance { background: rgb(255 194 122 / .15); color: var(--lamp); }
@@ -229,7 +232,7 @@ p, li { text-wrap: pretty; } [hidden] { display: none !important; } mark { backg
 @media (max-width: 760px) { .entry { grid-template-columns: minmax(0, 1fr); padding: 32px 0; } .entry-side { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; } .tag { margin: 0; } .entry h2 { font-size: 1.875rem; } }
 
 .login { max-width: 420px; margin: clamp(120px, 20vh, 220px) auto 0; } .login h1 { font-size: 2.250rem; margin: 18px 0 8px; } .panel form, .login, #entry { display: grid; gap: 16px; } .panel label { display: grid; gap: 7px; font-weight: 550; color: var(--ink); } .panel :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 11px 14px; border: 0; border-radius: 12px; background: var(--raise); color: var(--ink); color-scheme: dark; resize: vertical; } .panel :is(input, select, textarea):focus { outline: 2px solid var(--rain); } .error { color: var(--bad); } .error:empty { display: none; }
-.admin-head { max-width: none; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; } .admin-head p { max-width: 36em; } .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; } .admin-grid > div { display: grid; gap: 18px; } .panel h2 { font-size: 1.5rem; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .admin-out { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .admin-list { margin-top: 12px; } .admin-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); } .admin-list b { color: var(--ink); display: block; } .admin-list span { font-size: .9375rem; color: var(--soft); }
+.admin-head { max-width: none; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; } .admin-head p { max-width: 36em; } .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; } .admin-grid > div { display: grid; gap: 18px; } .panel h2 { font-size: 1.5rem; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .admin-out { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; } .admin-list { margin-top: 12px; } .admin-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); } .admin-list b { color: var(--ink); display: block; } .admin-list span { font-size: .9375rem; color: var(--soft); }
 @media (max-width: 860px) { .admin-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>     <!-- rules, changelog, admin -->
 <style>
@@ -2270,29 +2273,29 @@ window.RV_CONFIG = {
      NOTE: all three editions currently use the SAME file. Replace each url with its own pack. */
   download: {
     notice:   'Glimmer is in early access and still in active development. Expect bugs and changes as we work towards full release.',
-    progress: 67,              // development progress, 0 to 100
+    progress: 82,              // development progress, 0 to 100
     footnote: 'Requirements are estimates and may change during early access. Java 17 and an up-to-date graphics driver are required.',
     editions: [
       { id: 'low',  name: 'Low',  label: 'Optimized', recommended: false,
         tag: 'Max FPS, lightweight',
         text: 'Stripped down and tuned for smooth play on older rigs, laptops and integrated graphics.',
-        url: 'https://www.dropbox.com/scl/fi/sjs3nts3mnylv7l5hbj48/Society-RainValley-1.4.2.zip?rlkey=03dmm0y4oqkdbaifk2c22qi7k&st=gbf18c2j&dl=1',
-        build: 'v1.4.6',
-        specs: { 'RAM': '8 GB', 'Target': '1080p at 60 FPS', 'Render distance': '8 chunks', 'Shaders': 'Alpha', 'Size': 'About 1.2 GB' },
+        url: 'https://www.dropbox.com/scl/fi/oijdk7isris83flnlnzp2/Society-RainValley-1.4.7.zip?rlkey=rt5lrjminw3vo109j2baokckm&st=9iav1rq6&dl=1',
+        build: 'v1.4.7',
+        specs: { 'RAM': '8 GB', 'Target': '1080p at 60 FPS', 'Render distance': '8 chunks', 'Shaders': 'Alpha', 'Size': 'About 582 MB' },
         perks: ['Performance mods only', 'Fast load times', 'Great for laptops'] },
       { id: 'mid',  name: 'Mid',  label: 'Balanced', recommended: true,
         tag: 'Best pick for most players',
         text: 'The sweet spot between looks and performance: lite shaders, richer visuals and the full RainValley feel.',
-        url: 'https://www.dropbox.com/scl/fi/sjs3nts3mnylv7l5hbj48/Society-RainValley-1.4.2.zip?rlkey=03dmm0y4oqkdbaifk2c22qi7k&st=gbf18c2j&dl=1',
-        build: 'v1.4.6',
-        specs: { 'RAM': '8 GB', 'Target': '1080p at 60 FPS', 'Render distance': '16 chunks', 'Shaders': 'Lite', 'Size': 'About 2.4 GB' },
+        url: 'https://www.dropbox.com/scl/fi/oijdk7isris83flnlnzp2/Society-RainValley-1.4.7.zip?rlkey=rt5lrjminw3vo109j2baokckm&st=9iav1rq6&dl=1',
+        build: 'v1.4.7',
+        specs: { 'RAM': '8 GB', 'Target': '1080p at 60 FPS', 'Render distance': '16 chunks', 'Shaders': 'Lite', 'Size': 'About 623 MB' },
         perks: ['Lite shaders included', 'Enhanced textures', 'Full server compatibility'] },
       { id: 'nasa', name: 'Nasa', label: 'Ultra', recommended: false,
         tag: 'Maximum visuals, high-end rigs',
         text: 'Everything turned up. Full shaders, ultra textures and huge view distance for powerful PCs.',
-        url: 'https://www.dropbox.com/scl/fi/sjs3nts3mnylv7l5hbj48/Society-RainValley-1.4.2.zip?rlkey=03dmm0y4oqkdbaifk2c22qi7k&st=gbf18c2j&dl=1',
-        build: 'v1.4.6',
-        specs: { 'RAM': '16 GB', 'Target': '1440p+ at 60 FPS', 'Render distance': '312 chunks', 'Shaders': 'Full ray-style', 'Size': 'About 4.8 GB' },
+        url: 'https://www.dropbox.com/scl/fi/oijdk7isris83flnlnzp2/Society-RainValley-1.4.7.zip?rlkey=rt5lrjminw3vo109j2baokckm&st=9iav1rq6&dl=1',
+        build: 'v1.4.7',
+        specs: { 'RAM': '16 GB', 'Target': '1440p+ at 60 FPS', 'Render distance': '312 chunks', 'Shaders': 'Full ray-style', 'Size': 'About 623 MB' },
         perks: ['Full shader pack', 'Ultra-res textures', 'Extended view distance'] }
     ],
     requirements: [            // one row each: [name, low, mid, nasa]
@@ -2321,8 +2324,8 @@ window.RV_CONFIG = {
   /* ---------- Leaderboard ranks (highest first) ----------
      icon: a picture in assets/ranks, without .png */
   ranks: [
-    { from: 5000000, name: 'Tycoon', icon: 'nether_star' },
-    { from: 1000000, name: 'Magnate', icon: 'diamond' },
+    { from: 5000000, name: 'Trader', icon: 'nether_star' },
+    { from: 1000000, name: 'Builder', icon: 'diamond' },
     { from: 300000,  name: 'Merchant', icon: 'emerald' },
     { from: 100000,  name: 'Trader', icon: 'gold_ingot' },
     { from: 0,       name: 'Newcomer', icon: 'iron_ingot' }
@@ -3173,6 +3176,7 @@ window.RV = (function () {
 <svg hidden aria-hidden="true">
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.8 14l2.2 2.2 2.2-2.2"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.500-4.500M5 20h14"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.300-4.300"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -3201,7 +3205,9 @@ window.RV = (function () {
    To add an update: copy one { ... } block, paste it at the END
    of the list, change the text and give it a new id.
    type: 'feature' | 'fix' | 'balance' | 'event'
-   downloadUrl is optional.
+   downloadUrl: link for the "Download v..." button. Optional.
+   folderUrl:   link for the "Download Folder" button. Paste the link
+                between the quotes. While it's empty the button stays hidden.
    Tip: the admin page can write this file for you (Export button).
    ============================================================ */
 window.RV_CHANGELOG = [
@@ -3246,7 +3252,8 @@ window.RV_CHANGELOG = [
       'Reduced effective cost of larger building shop building types',
       'Added sell values to cake slices and feast items'
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1NznCED06isI6duXNMLMZRoI99XzN_WAM"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1NznCED06isI6duXNMLMZRoI99XzN_WAM",
+    folderUrl: ''
   },
   {
     id: 'v03',
@@ -3281,7 +3288,8 @@ window.RV_CHANGELOG = [
       'Fixed numismatics only trades not having inputs',
       'Fixed image shop hover'
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1MM3Zfw4PpU7MdppljzjExOwDDj7BI7b9"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1MM3Zfw4PpU7MdppljzjExOwDDj7BI7b9",
+    folderUrl: ''
   },
   {
     id: 'v04',
@@ -3303,7 +3311,8 @@ window.RV_CHANGELOG = [
       'Fixed certain improper items being considered menu items',
       'Fixed server miscategorization of menu items',
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1AinieXExXhMmSPb4MenO0HUICUSAi8O-"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1AinieXExXhMmSPb4MenO0HUICUSAi8O-",
+    folderUrl: ''
   },
   {
     id: 'v05',
@@ -3323,7 +3332,8 @@ window.RV_CHANGELOG = [
       'Fixed fish pond quest selection',
       'Fixed Client randomly crashing',
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1sgTAmTFadQrUpJ4kyUHVffDZo1UpLk6F"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1sgTAmTFadQrUpJ4kyUHVffDZo1UpLk6F",
+    folderUrl: ''
   },
   {
     id: 'v06',
@@ -3375,7 +3385,8 @@ window.RV_CHANGELOG = [
       "Fixed Cafe Manager icons not having hover stats",
       "Fixed bottle/bowl food generation being broken",
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1OjozQ8Ztybs_TmoT7ijx2efBGjTlntAp"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1OjozQ8Ztybs_TmoT7ijx2efBGjTlntAp",
+    folderUrl: ''
   },
   {
     id: 'v07',
@@ -3389,7 +3400,8 @@ window.RV_CHANGELOG = [
       "Improved client input lag",
       'Fixed various of bugs',
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1fetuqM0aJcWKBLmU3A3pc_bjVsnPQ4d9"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1fetuqM0aJcWKBLmU3A3pc_bjVsnPQ4d9",
+    folderUrl: ''
   },
   {
     id: 'v08',
@@ -3404,7 +3416,8 @@ window.RV_CHANGELOG = [
       'Fix GPU Memory Leaks',
       'Limit minimap FPS to 60FPS (1.5-3X FPS)',
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1BuqtgIxHWKhOOn_0YpFDJzixjAp4BhBN"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1BuqtgIxHWKhOOn_0YpFDJzixjAp4BhBN",
+    folderUrl: ''
   },
   {
     id: 'v09',
@@ -3422,7 +3435,8 @@ window.RV_CHANGELOG = [
       "Fix lag spike causing by rain/snow (reduce effects up to 30~50%)",
       "Updated Server Website"
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1Y9ALMmktv-rU_piwLbF_73_Zci5jlet-"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1Y9ALMmktv-rU_piwLbF_73_Zci5jlet-",
+    folderUrl: ''
   },
   {
     id: 'v10',
@@ -3444,7 +3458,8 @@ window.RV_CHANGELOG = [
       "Removed ParticleRain (causing lag when rain/snow)",
       "Fixed sign not being rendered correctly"
     ],
-    downloadUrl: "https://drive.google.com/uc?export=download&id=1VUafRjzaR1x0e_--cXYpCXCCzY351-95"
+    downloadUrl: "https://drive.google.com/uc?export=download&id=1VUafRjzaR1x0e_--cXYpCXCCzY351-95",
+    folderUrl: ''
   },
   {
     id: 'v11',
@@ -3455,14 +3470,58 @@ window.RV_CHANGELOG = [
     date: '2026-11-14',
     changes: [
       'Added Glimmer by Jaxcqk',
+      'Updated Client-Sides Mods',
       "Removed ServerSide mods to reduce load times",
       "Removed SmartParticles",
       'Removed VisualFX',
       "Updated ModernFix, ImmediatelyFast, AlltheLeaks & etc",
       "Fixed variant of textures bugs",
+      "Fixed First-Person out of reach",
       "New variant leaves textures [Fancy & Fast]"
     ],
-    downloadUrl: "https://www.dropbox.com/scl/fi/sjs3nts3mnylv7l5hbj48/Society-RainValley-1.4.2.zip?rlkey=03dmm0y4oqkdbaifk2c22qi7k&st=gbf18c2j&dl=1"
+    downloadUrl: "https://www.dropbox.com/scl/fi/sjs3nts3mnylv7l5hbj48/Society-RainValley-1.4.2.zip?rlkey=03dmm0y4oqkdbaifk2c22qi7k&st=gbf18c2j&dl=1",
+    folderUrl: ''
+  },
+  {
+    id: 'v12',
+    version: 'v1.4.7',
+    type: 'feature',
+    title: 'Society: Rain Valley - Improvement & Performance',
+    author: 'Jaxcqk',
+    date: '2026-02-1',
+    changes: [
+      'Added RainValleyPatch Mod [Patch LagSpike issues in spesific chunks]',
+      "Added ModSync",
+      "Added and integrated backport content from MC updates: Copper Age, Mounts of Mayhem, and Wilderness Bound",
+      "Added Cavern farm building set by Malcureos",
+      "Added Parched to Desert Caves/Maelstrom, reducing Mummy spawns",
+      "Added Lost Bowtie artifact",
+      "Added Dish Soap fluid that can wash Cozy Cafe dirty dishes automatically",
+      "Added renewable Cinnabar and Sulfur recipes",
+      "Added Fish Pond drops to Blackfish and Cinnabar",
+      'Added a bunch of customer skins to Cozy Cafe',
+      "Added Sea Pickle drop to Picklefish",
+      "Added Sculk Catalyst to Orby Plort Ripping",
+      "Added Orby Slime Heart crafting recipe",
+      "Added Echo Shards to Grimwood Crate pool",
+      "Added Dried Shelf Mushroom",
+      "Added Shelf Mushroom drop to Mushroom Logs",
+      "Added Shroomlight drop to Mushroom Log",
+      "Water filled cauldrons can now wash dishes",
+      "Supplementaries Clocks are no longer a rare furniture",
+      "Reduced file size of building shop images by 42k KB",
+      "Fixed several logs not being sellable",
+      "Fixed save data related crash",
+      'Fixed Pouffe recipe conflict',
+      "Fixed Lost Bowtie missing lang string",
+      "Fixed Zombie Horse spawning above ground",
+      "Added Poplar Saplings to Carpenter",
+      "Fixed variant of textures bugs",
+      "Fixed First-Person out of reach",
+      "New variant leaves textures [Fancy & Fast]"
+    ],
+    downloadUrl: "https://www.dropbox.com/scl/fi/oijdk7isris83flnlnzp2/Society-RainValley-1.4.7.zip?rlkey=rt5lrjminw3vo109j2baokckm&st=9iav1rq6&dl=1",
+    folderUrl: 'https://www.dropbox.com/scl/fi/shrcsdsw6u1h3hu3jskhi/RainValley1.4.7.zip?rlkey=vby8cslzgbx5kb0i5j5obpvyl&st=e2tabpb5&dl=1'
   }
 ];
 </script>
@@ -3689,7 +3748,7 @@ window.RV_LEADERBOARD = [
       return '<article class="entry rise"><div class="entry-side"><h2>' + light(e.version) + '</h2><time datetime="' + esc(e.date) + '">' + RV.date(e.date) + '</time><span class="tag is-' + esc(e.type) + '">' + (TYPES[e.type] || 'Update') + '</span></div>' +
         '<div class="entry-main"><h3>' + light(e.title) + '</h3><ul class="ticks">' + show.slice(0, long ? SHORT : undefined).map(function (c) { return '<li>' + light(c) + '</li>'; }).join('') + '</ul>' +
         (long ? '<div class="fold" id="fold-' + i + '"><div inert><ul class="ticks">' + show.slice(SHORT).map(function (c) { return '<li>' + light(c) + '</li>'; }).join('') + '</ul></div></div><button class="link unfold" type="button" aria-expanded="false" aria-controls="fold-' + i + '" data-n="' + (show.length - SHORT) + '">Show ' + (show.length - SHORT) + ' more</button>' : '') +
-        '<footer><span>By ' + esc(e.author || 'the team') + '</span>' + (e.downloadUrl ? '<a class="btn" href="' + esc(e.downloadUrl) + '" target="_blank" rel="noopener noreferrer">' + RV.icon('down') + 'Download ' + esc(e.version) + '</a>' : '') + '</footer></div></article>';
+        '<footer><span>By ' + esc(e.author || 'the team') + '</span><div class="entry-get">' + (e.folderUrl ? '<a class="btn" data-folder href="' + esc(e.folderUrl) + '" target="_blank" rel="noopener noreferrer" title="Download Folder" aria-label="Download Folder, ' + esc(e.version) + '">' + RV.icon('folder') + '</a>' : '') + (e.downloadUrl ? '<a class="btn" href="' + esc(e.downloadUrl) + '" target="_blank" rel="noopener noreferrer">' + RV.icon('down') + 'Download ' + esc(e.version) + '</a>' : '') + '</div></footer></div></article>';
     }).join('') || '<p class="empty">' + (all.length ? 'No updates match. Try another word or choose All.' : 'No updates yet. Check back after the next patch.') + '</p>';
     RV.rise(el);
   }
@@ -4058,23 +4117,29 @@ window.RV_LEADERBOARD = [
     }
     var today = new Date(), iso = new Date(today - today.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), changed = RV.log.edited() || RV.board.edited();
     el.innerHTML = '<header class="page-head admin-head"><div><h1>Site tools</h1><p>Edits are saved in this browser first. Export the file and upload it to publish them for everyone.</p></div><button class="btn" id="out">Sign out</button></header>' +
-      '<div class="admin-grid"><form class="panel" id="entry"><h2>New changelog entry</h2><div class="two"><label>Version<input name="version" required placeholder="v1.5.0"></label><label>Type<select name="type">' + Object.keys(RV.types).map(function (k) { return '<option value="' + k + '">' + RV.types[k] + '</option>'; }).join('') + '</select></label></div><label>Title<input name="title" required placeholder="Storm Nights"></label><div class="two"><label>Author<input name="author" required value="' + esc(RV.load('author', '')) + '"></label><label>Date<input name="date" type="date" value="' + iso + '"></label></div><label>Changes, one per line<textarea name="changes" rows="7" required placeholder="Added a new fishing dock"></textarea></label><label>Modpack link, optional<input name="url" type="url" placeholder="https://example.com/modpack.zip"></label><p class="error" role="alert"></p><button class="btn btn-main">Add entry</button></form>' +
+      '<div class="admin-grid"><form class="panel" id="entry"><h2>New changelog entry</h2><div class="two"><label>Version<input name="version" required placeholder="v1.5.0"></label><label>Type<select name="type">' + Object.keys(RV.types).map(function (k) { return '<option value="' + k + '">' + RV.types[k] + '</option>'; }).join('') + '</select></label></div><label>Title<input name="title" required placeholder="Storm Nights"></label><div class="two"><label>Author<input name="author" required value="' + esc(RV.load('author', '')) + '"></label><label>Date<input name="date" type="date" value="' + iso + '"></label></div><label>Changes, one per line<textarea name="changes" rows="7" required placeholder="Added a new fishing dock"></textarea></label><label>Modpack link, optional<input name="url" type="url" placeholder="https://example.com/modpack.zip"></label><label>Download Folder link, optional<input name="folder" type="url" placeholder="https://example.com/folder"></label><p class="error" role="alert"></p><button class="btn btn-main">Add entry</button></form>' +
       '<div><section class="panel"><h2>Publish</h2><p class="fine">' + (changed ? 'You have edits that only you can see.' : 'No unpublished edits.') + '</p><p class="admin-out"><button class="btn" id="ex-log">' + RV.icon('down') + 'changelog.js</button><button class="btn" id="ex-lb">' + RV.icon('down') + 'leaderboard.js</button>' + (changed ? '<button class="btn danger" id="undo">Discard my edits</button>' : '') + '</p></section>' +
-      '<section class="panel"><h2>Entries</h2><ul class="admin-list">' + RV.log.all().map(function (e) { return '<li><div><b>' + esc(e.version) + '</b><span>' + esc(e.title) + ', ' + RV.date(e.date) + '</span></div><button class="btn danger" data-del="' + esc(e.id) + '" aria-label="Delete ' + esc(e.version) + '">Delete</button></li>'; }).join('') + '</ul></section></div></div>';
+      '<section class="panel"><h2>Entries</h2><ul class="admin-list">' + RV.log.all().map(function (e) { return '<li><div><b>' + esc(e.version) + '</b><span>' + esc(e.title) + ', ' + RV.date(e.date) + '</span></div><div class="row-go"><button class="btn" data-links aria-expanded="false" aria-label="Edit links for ' + esc(e.version) + '">Links</button><button class="btn danger" data-del="' + esc(e.id) + '" aria-label="Delete ' + esc(e.version) + '">Delete</button></div><form class="link-form" data-id="' + esc(e.id) + '" hidden><label>Modpack link<input name="url" type="url" value="' + esc(e.downloadUrl || '') + '"></label><label>Download Folder link<input name="folder" type="url" value="' + esc(e.folderUrl || '') + '"></label><p class="error" role="alert"></p><button class="btn btn-main">Save links</button></form></li>'; }).join('') + '</ul></section></div></div>';
   }
 
   el.addEventListener('submit', function (ev) {
     ev.preventDefault(); var f = ev.target;
     if (f.id === 'login') { if (RV.signIn(RV.$('#pw').value)) draw(); else { RV.$('#pw-error').textContent = "That password isn't right. Try again."; RV.$('#pw').select(); } return; }
-    var v = Object.fromEntries(new FormData(f)), err = RV.$('.error', f), lines = v.changes.split('\n').map(function (l) { return l.trim(); }).filter(Boolean); err.textContent = '';
+    var v = Object.fromEntries(new FormData(f)), err = RV.$('.error', f); err.textContent = '';
+    if ([v.url, v.folder].some(function (u) { return u && !/^https?:\/\//i.test(u); })) { err.textContent = 'Links need to start with http:// or https://'; return; }
+    if (f.dataset.id) {                                    // the Links button on an existing entry
+      var ok = RV.log.set(RV.log.raw().map(function (e) { return e.id === f.dataset.id ? Object.assign({}, e, { downloadUrl: v.url, folderUrl: v.folder }) : e; }));
+      RV.toast(ok ? 'Links saved' : "This browser won't let the site save"); draw(); return;
+    }
+    var lines = v.changes.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
     if (!lines.length) { err.textContent = 'Add at least one change.'; return; }
-    if (v.url && !/^https?:\/\//i.test(v.url)) { err.textContent = 'The link needs to start with http:// or https://'; return; }
     var e = { id: 'e' + Date.now(), version: v.version.trim(), type: v.type, title: v.title.trim(), author: v.author.trim(), date: v.date || new Date().toISOString().slice(0, 10), changes: lines };
-    if (v.url) e.downloadUrl = v.url; RV.save('author', e.author);
+    if (v.url) e.downloadUrl = v.url; if (v.folder) e.folderUrl = v.folder; RV.save('author', e.author);
     RV.toast(RV.log.set(RV.log.raw().concat(e)) ? 'Entry added' : "This browser won't let the site save"); draw();
   });
   el.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
+    if ('links' in b.dataset) { var lf = RV.$('.link-form', b.closest('li')); lf.hidden = !lf.hidden; b.setAttribute('aria-expanded', !lf.hidden); if (!lf.hidden) RV.$('input', lf).focus(); return; }
     if (b.id === 'out') { RV.admin = false; draw(); }
     if (b.id === 'ex-log') save('changelog.js', file('changelog.js', 'Changelog', 'RV_CHANGELOG', RV.log.raw()));
     if (b.id === 'ex-lb') save('leaderboard.js', file('leaderboard.js', 'Leaderboard', 'RV_LEADERBOARD', RV.board.raw()));
@@ -5593,8 +5658,5 @@ window.RV_WIKI = `<div class="wrap"><div class="wk">
 <section class="wk-sec" id="wk-casks"><div class="wk-crumb">Wiki / Artisan / <b>Aging &amp; Ancient Cask</b></div><h1>Aging &amp; Ancient Cask</h1><p class="wk-lead">Casks age artisan goods for much higher value. The Aging Cask ages once and the Ancient Cask double-ages goods that are already aged. Quality is not kept.</p><h2>Aging Cask</h2><div class="wk-grid"><div class="wk-card"><em>Input</em><h3>Cheese, wine, beer</h3><p>Aged value is the base value x 4 for wine, and x 3 for cheese.</p></div><div class="wk-card"><em>Upgrade</em><h3>Broken Clock</h3><p>Halves aging time. Odd times round up. Buy it from the Trader for 2 Aged Iridium Nectar and 1 Prismatic Shard (older wiki text says Netherite Nectar).</p></div></div><div class="wk-fig md" data-zoom><img loading="lazy" decoding="async" alt="Broken Clock tooltip" src="data:image/webp;base64,UklGRsoyAABXRUJQVlA4IL4yAABQsACdASqAAoQAPj0ci0QiIaETyyWIIAPEpujZCKD+BKj6zj5T+2ekNyf2peYfFH9o+bj9R3C/F/8byn+VP+1/kfyw+ZH+1/5PsY/Uf+s/P/6BP1Q/4/9d/yXwM/zP7M+7P+z/831B/0/+9/+j/Le7t/o/+b/n/df/df9P+vn+Q+QD+jf5P/z+2F/yfYe/xn/G9gz+Vf3H/1ezp/vP2n+Ej+u/6f/4f7j4D/1z//H7hfAB6AHoAfv/7p/Frt//tP5O/vD62/inzb9q/JX+uftn8cujPrB/uPQ7+S/a38L/ZP24/xH7lfLv+j/w/kH8E/4j8yPgF/Gf4//cP7r+3n+J/dflk9G8wX1c+f/6H+/fud/mf3T9r7/C/uvqf+gf33/U+4B/LP6L/p/zM/f/6q/v//e8gn65/t/2p+AL+b/23/yf5P3Tf5f/n/57/Rf+P/D+7n87/yv/K/x37w/6D///gX/Nf6t/uf8J/nP+n/k//5/1xLbwoyR4XuxBADCLqWRcCMbTXmevVNJ3WMl+qPNsXL+LLoVbN3B6Z3CSXn6FpELhTTCHuQyCSjBeS0YrL28Yf7Wdx2z/aEtqM8FBRvfG7066UwfZ1lIBbSLDUMeZinyceoNoObCUEfAWnFeSs7GmaQueM877/q2LTyAIOfOyB+QyWFtSMhXbvhNrgge8ZUmJVC3JCE7tw4j3pkukYUvKhV2YbJeBGqHxYKNGuNU5BgntlUaqvlNaC1XdN8+trHG1EHncyW5vA3AlodvQjwHxtK9D2Bc9K5be/Hjwk9SL5T+s4mYY4n9Jd3cpTc9Mc/LAk0jpU2r0Oo9GhHsomYE+EpLpiCABnuoMa4Z5yn4ThzQYsm+iNqAXuBu6HT/XBNjTibPGyU/CwqjC1CXHsEo5opBCErBzZaotuxQBAVdbsZl4foP0aB8FzE7gHJbTbQlRv179pgjNkf0eHyuE4evByyoNz0C8fT069w/ixjSeEV48HZnClOgc3LvINLVsG1U4WyuRQA8WoDmh2UukMQU16DomqXDCCNGI3fCoD05pUSGqyVLw1HYYIpQrO3+Wp4xKJ0C2znD5hePWfhggoix9uaJzS2HuBywxb86sbCC301vGAxSH2MCDldoNiLK2fHEcnTF+357BnSGEwPD+YnOoO6IwmKp5EzutnWjSpumhfBbWbg94m/eE3dTHj66xyKl/OAE8w0qmLJRc7VNSYhgV158JF0XeSLLNPe9svyW9i5z1N8GhwsVcHMvh9tMQNkovAsmHal29VPfUGpbz3aS2Lqgw5vV3h4UD26SvLopDzbvTk9Dmbtu1WW9ZdirPEVb7k675Pef7OeFxDrRsoVjCy5MDTnIR7YimTrk4IykQAaonY3c6PLgh4MWy2UiiG68tq5qpS49z4vsJjJHI3RdzcVJDcTnIA28E6HT7B4Pqc0/DhOwkeZFEZZzgSKs9qa/KS3kPcxhsl4O5BVltDP1WafU/2F9n1oIEsHuY4MVWirPXMFOzd4Szky9IzvffMky8nYkB44iYnfXZTGUFNk7Uxh5ZvKPKlHACIx2oLaXBJ9H4tdQ2Ndk1Y6TRlicuzhG9ZQfyad6lhJRnUSjHghNMiwtlYXbeTzYytOJRuD2PeBkUl/Paz3CXLJ8A2VDiLFfOHawM6XBviMGwwBJHBj5snnaUOJCFzoDLwHGqlj6rC2tI6+zUlqRxi8J59wDe9sXemk99/gS46Sfi6+VNBOEzkc+bRH5MoD4SmmNKechIyJFVPZx+FWPklJFJwoa7pRbuoE6UuA4G7BIg93zI2dXRuIa2VNUkxmwiHML+IHgnRID9OVTPCjYPrHXhaefcUxG1siSSm98ffRG7g5YZv4Igg4gHowW922kmXHv/dvqiT7tXJYHb6Rco9MgA/kKZSr4ozvHYBU/lAyw+ELw79jB4QuVKAQEiM1fle4M8i5YhLtl44nWgJu6KbByulhz46MrLwJkgbiY3SYW9QK77JZKF0ZM1hj7RvILz154ni/Xy+bKJp8OSOurbLGdmpgcO42eMNrHV50eX6dgc40+QWPsI0Dz8PBJlf7JNEzf5aq/Yf2hTsdwWDEptSH1+M81LwsvBlM5isI+WYLF7Fbxho7aS1GtAQ+9jN6mgt9oBsndLlnl+dfZ22LQ3eH+dPZ1kLyNteTrdbHwzEjvWGn+P27raKNOMIJN5Qnt/mft6/RGm0LIBYPZbDg9mheeGLnhZxAU7qxb088uKy7Eo/M9+dgrvRGU2PlvWdR/+revpxHcIi3Rq5qAJe1guowGcUkzfPJHqcy3G74Z/lM1t/Vis7QWZwGEI3gVCkgwc+2WVx4RePis82NYT+zEutUng6wILxJjYuEWNyVAudFADYVFJu8cevwe8KWpOFMs0545R4rCa/Sh/p8Xy0POPETwhlKOAK+4wLaThiLDYo91xSjseMulRZN67B9rBA2ZKdn2zUL7i3lEa6RaILzHdmeZiAo8ZcwpvELieQNNZ8Dxp3UuWqLVtGqoU48ZoIeAkJ3ozRQ8t8WJxircI5EKE8ZGohHLLE3KmqEPv5Z9NO6yzUlmTdqd1xK+OT36v0lReDzeBGiWHInxBUup9VcAhzTMlTOPd4v8shs8xyph8N7Vt5EbOyw0zqBwckUKRQz6cDn3eepMbcrZ8C2RDeWfg+PeC6+5VBGKQSTkH6Athzisl8bftDvwHhJQNEtqtbqmTqK/iy1LFdwKs3hxEhGH4HTt40wCZLjF3PT/mCV5T3tW4iAS8wUD6msW1CaKom3gBw/gq0sqJmo8TL7FBiUMbtkkEo2i4QZGeVkxvEAE4v1nF+rKoDcCua/vdEZuL+HwR6kNVp8BCqavoCYppfqxG1urp21aKdVbWu/57o4ocsyAuxRInO54ZE4vleE8OcKgJEDgn1YRUAlUbnNT7v2fdrqD6e9LYv+dU4SIE9shG2yAiHpHyDJOdmKGD+89p+dxB6+PKc3ETKCvjI+g7xfABamibp7nQFj1j1FYWHrzcbtO6sHQ1xodzk+azM/nMEtiqILvrLfCKlG56YDCAuElXdcO4vDXhLCGM3qiNgyKafEvQF0rtQ/2q8HLCJ6qNcGdTPvO2dgSspCGaHvhR1KD0nnDQdTG/VhoPUDd/He/yfOVpdAlmzw9XKWUnqA9FFULESlqKt6Zz5Qvwxc3UhEYV3nxdYaGEe90hen/TRw68MJhgnUcR/N16Tw8ZdO70rqn5JQzLAocmAx+8exSpkMVouvEZu2pJ1OHNxMQMX41CSJUY6N9fhcv9PvEei59McBs892SXEg34WRw4gqUVk8I4Ce74xCTkd2If6mzXZ6vTxgD5dx/ZOho5uOsKd7FuX59Og+XBYHYhR6gPu841km90AF5OVL3sUwL53i8rFMl8a3ZnoZ7/c5FRv3x/hvC+NT+po1NIo5DhHd36biC4Gc5oIUW+Cb2c4sGbrJA9xBQzMuDL7w8P8+mt/SNDz2vvEgxa9TGoCiP1sq474Ik/M1U3uym3Cd6q+yyWx19CdLjtRHyIax4sgYD/qOcJ2DnWb8LpP5qNjgC+O79ZAtyt6pCuMWSVduSrFSdzOHp7Yj6dC6fO24tHNfb6Vyl5v7xKjH4psu0K7yKjbqpRdsNwFMrtRx6qdI7eDL5AuYTDfUOb63VN7QKcG3sl69P0ASsLdpcs4mDjC5fo9d+VJqRmU8fHjrD+5GvENE5jamECHY1X0kSXS7YCyFR5VMMWWvhf/37PAj40tNkcM1vtsURrU3TE1n6kcUxEYK9hWysUWskbEPBC7WytpcRqlzDYHuD8YYOcZNqn4dHJi907cOx/b3+N3+Tnye+H8/PJTEUuwLsvFB8QR/lnnNRzG+ZvqveZUEHVYq3LdzUj3aJkZpekOtt+SkdcKumA8vBAKqMyQFf+wGKdFp5cA+kuNFIQFXBtADZONuagLjkI/LbIaDW6ueqzX6ilasq8flSMIAF/jljqbj1cIbdMkN4aEPJPIPdMSlZZ/CM8CbMpjaNj3NXinrHaoUqpiWb4LbdY4zzoa2aOSYQFG7fRNr3L2g2nbov+y8Uj4WbywS/EVAzWjbU7FCYkJzecN90+TCUMC2fngsbrXMVRmioAJBZfVKG4W58EHKLE69aToyIkctrheSkgld+LaDu/poZTZNiFPSxa2urtq+2KCjKx0i28jR4Dma3aUAO0/oOwskqZbPHUm+eZQQkxQ9VsUm9DDpvw1+8mLl0rVSrpNDLmrDrwNUIGBJ/8vsfq2XR4GJT8PnkxsQnNJIv3ZUnk4Jr33SRCwcgwn8Ao69SoqlnB26dE/wwOysyUdgGrElgZeOZwWqGcOcEyY6Ny3wxsUDbhqgMIrGgEQNkJPiHUM5saubseI/32+djfgz3kMZQmVehL4HaQ23hPWR+WA1fjKnjvkIdnCcEJxHAzWB/eDvtZw/iDtbtNfNw5f+kbOz+MsssbxhotxxaOR37vlGdcOFyfMURQ9Uze1nCGnMvuY+ZD+duPzRYCKZdOaEjQSERR225io+CNWZm5NaSbwyFG1KmIk64DWwJ8xlx8dENvDTz7tmMX4E/H1R0iLw3AKrUP44H/Gbt9KZGjL3imHDag8U/8NIJmDqQXFKJraHfoODqoMgo2ev68adGvmiZ5PqC7Tzvvd/Oid3OKqbNeZGnE08bY9s5iDj31d1QmH4cPbx+ixa5/WEohUzDhCQQw4zpr/YnPpPpqh8UkWXG+s759GPzKzTgxRTWgFNZfd9M9rzCq29mTk9pZApLRBi72TX/J8IylEC/joSmj1pjF7X+BMbeEON3momtXEdfEk6MwfoFIKAGLnF9LXi6Spl9SlCbqf6+BiCWXf8og46XRDGZ77iJ9e2b5FXaO+Dqc0Xs88+njQBXNMKGNcTQpsseWNxcH1FJseYcM0aAEW4rn81Su+TkKqwRnHbhfLMcAVBK5WJViP5Yo7KY0rjU5t9bh35HqQpI8C7Rhcxjjct0+aL6Wb5EZOwqoRiI3eerItstFuclm92m3dfMWGrmU7l7YDwmu7YdOrONf/Nsmcw3bnxDkSG/pNEAWJHBykblatuq/u9HRbPGZboJR/XDFx/n7MWVb0/wEaMe+F7+1iz9AZFhz8iK++KJkaS6NmqNEqCh5kiaojhiX5fBRkranm/J2cCeafDhcsTw3qdSNNEpCTmw/FUMMgzWLjUHf4mN0S5+EsND4NPaIj+IG7PmsaFGwbMXEsR2uKWUleXdt3CqnH5JbNXraaFJxBoQW7C/X6vsbpDepYKKOyDAn4dCXPXrxTHWN6ILFXyEHYvnnDnaL3F1ao7H/HSDPAq3j4dMPIu+lJqycvJbj0AVSfHXSwa6ht16QZCOYRg9DI8CCuoE+UOrBck7sEiUI+SAK0Rn70vFRZ4xYIsycm2ArdEm7kfSO3wdLIJ6kOqJ39C3hP8a9TQtRZZR2JTjBstwdijVGr/asw7ABXb3P7CakVlp5XIuIFvlhmINsZZklkegi6aztg5Qe3Xy7lVUY388iQFt+8WU0VdsvzBQx9nbkQu6df2j0yj3Wf2HL+41HjrrJlUuUGLGnbbvIxJpT9O61t79Ss2UphGcxSMlWxIii5kgzKyX45Nrm/rzURcD6b77iajhw/GgXaxffUshrYd78kRug3HprCUQXZowydvWYqqTOa1Bk1gbR8wkQbvZIoV+YVj7faAa+U+MyM7I5BAmr9/TFyZWiFJrB/j4c3xlO4lApX2A6afI3+aQ6eEVOs8XFXZuD74dBii7we+7f4DJ9mG1+2uTCnHOGuqecNJzrAAA6gpyrhywuhd/H7gu3VTAHb5HTmuBb9kc8hQ1ZB2OqX2FnxsyF0yHgPzkmGecml23CXxHXHLubzQIN6UGaHm2Z/54jDBnPlO/dByOnE3vIW2HR9TKgU76bC3dqkw/9lSQeLSA/ijxBWbeuJNJQe34i4n2uxWr1kO7TG5lGcB2hW4bH8HXLQbwh0YaiGBVmpNBHT7T4IAwlUZcd+TI/l7DmWo4qN7PUv1cD0IO11r/w66BCbjHRYH7wDz03UE5j7RVv8Gkp61YUS3nNk1L66huyRHeB1XSyF4HOaE4Ihu4gT2Nx48EC/yMwoQWITGTNZrA39xodBFLSlDM8Ky6TznpLnC/cAkbQ00vU8Zkw5xzKtfJruxMvdadRDqMw5ZIMrERReNST1t8dZWwaubif65l98oAOlAUkR0EFmeGhOySuBEgA7iG5vmkwc+wzrujNj8Witzz9Yh8wu5MMSDCa0maV0nqoBHMkmL4EOHAB2y3Dr4MnSLXq4gqMszltGoqGLtgdfWgyeHYYirDKaGbeooUCBBHD7Urf2sTtCBy1lfUhI0mTRzZemfPRCfmTZmtNtY0KU2YBlp1VLLlqnAASdAAAFzgAA54Q9HFEsgv9dfiVCMQa2T8yBJFklhkeO2BW07G/IhBOHp2J/ejZdeoEpBQgQc5MlzgwkEMM4aYz0D+JIAAAAByE4Q46CkZr5xRl7OdLa+kfWzR1NDJRlLz3coYQLqGzaYmbZCI9VpgnfCvRE9/mdppYwnNOfD/AnJTYgVZLPwyWeFWtGexiyIIf2VpKZQC18/egntMoVGGP9TOoMLsE8FbuP2wQpSwYdCwZnCJhxkjhpafkEb9k7426uYyKlRtaN7a8s9LRaA4UH4gqTCE/jaJMwLvhxrfo4OMrJ4flsnq259dNhYbkBmMU4Lt+hWmoQoK4oTPYMahOH0XEhjKyxovZUAzVn9hWh6JuXnRF0RcoXgkVlB5HBjCwNumHjTuwAUtvIAjZG5MEg2WG61+h3qy+nP5rmDjt32WmXTB0pbA9VYds61nmFK6Z25GIXoKFmZcyD67yTe+PJ7Ft6qVydY88tFswH2rY2INxr0afQSToazty0GqcPXPKqY0NfPPrbWSifPfg7zoi52svjQzapEtA8fNGjsHrk0vZv5/UJ0PqjRHo3XLEkb9jACy4Bb0P5RGenA33gAxjxrtBPRelnRPPPPz8Dm4bpcHu2KLE0zT8RxKviS6a4xgMBoRmMU9ZutA10UYE3pksHY46+yLtM3fPgDkrEZWoU7YdP6RS4YwrCIOlDeoDQ6obV742lHe9VxmmULALkhoI12Bw9T4nSAB8Dpg8zIQCjOHK6goYiGzyF2qzfPWZyd6z2IM/0L90C5LMHfpbS7MehrAOoPOSnqWtlc+J7YjgxT+3Kwymzgyes+N4h/djSHbrBIyfKXCqSgnwNqaELTsi7Gxm4vZHuyh79Dlxptea2c89I7hnc4zhFeH7lL8xUu6nQ/1lmM9nnUSkCsDTFM9kS1GJ9zgLfKyd8R8mLlenLMVZbO5v7ZqU7JMXIps5NwPe3AH/+Ri7gcFWuyB8ZuapV0+ZgUop6Hmh1WlMs9lJyjgfXPibI9vmL7nSadJa2ItCcMj4phHVWedZM5oAF5XKXHX3225/8SnlzouimycRizyAWdzvSwqpXH/uqLCosYnN+Pke0aPCaXwxFcK+Gv4vvB8vsdsNvwMNgWcQSL+FrRKLu51vCo97gSzraz1upf+vZVZsTs5FYch58NRCWcZXXhzWcbaYf7x5VnQH+UnP+uBgnyel9DWsH4Mkt4XznYWhCss6JFwjHUoS0oZML3qXvjFWDbtfWIPtr/Sj5VGqjnywJaYiAVGHmW22kLJOC+J/teHKHJJ2L+rzDQkq8eiPg1zUPzsCOMqvMbLOiQNB5vZcA+HIkVu7khpZjPOtXOmveG806s74IJSTCI1zXq6EYHAh2MlaKaL8BO8bllmfTA8H0tJaUFy2A8dtYqOFnxsXX1Tz2CW07wvw9/XuuCIcVX01fChuw7t0ZVfpoNFHNp9NOXHLJWpPoWoEsMMS3azYMdrUviP1HpFq5jiUHlqn+wR5Nxd/zvL2rdeX48nNWWwhGsEoUaH4E9rlbp1CIZ+59iX4iQXnUqffBwlm9oaZt0GRCoyiH/jQ8qsoNh46Y+ynxAdAodYZXkOyKbYBpyXmgVc2ypB9y9nR0CGpDnQbmm71IAdS9xZ2a0UNtslPfbGX2hO+2djgXR1P+EAtpu+ntLuRmWWU1Yphi/gguK1Q1BuiSNbkFXSKXZIyU+PvzBcgm9ZtkWRXdI10M+IW+JA/nQuINn81BDmjU815RvvlaeYmRK2PHhPUpQUnGdhrqylWDr84uFYFO2PMe1RWhGcjfv3lSlghR8i75pSAw5WQAubZK9m+HTNN1QqgYJifAhn0NsRk8Ff8384GVb/twXQXqDfcAVRyOXMqELqB2pJnwCscby9MXNGxZREa3PlAXMtS/arzd4nODbSrLdHNoZWN3esHpgYATCliBmGfIIreHLaUQL+klZhjaqOQ3TXpF9PtE29XiXApDhWgnwQF4HlsFVrC16kif9EZ1xFwVMqCJ2Kmw//MNm4NBFwnO8l9IQPk5hf3H/OSb9I22zSWSLt4zM3dwHzr1Yzym7g9TVdoHxRXnDXk9lUVCR6RXRw/IgEnmweHVzE+DwX9AkRkqb7RSOgfAg7BOmdKfKXrCxQRCrecyrA6+4ZtMPTxVgrOfByMjEPrAe2WUaXepaEDUyuqrZKndDkIkeH3cIstkT6UzxFXtiVjDt+oTyADWZPTK06IwVHi6fyjfpEX5LjV8Qy5zHER1XpmWgh8QNZNSl5cN5bn3O00YyBwDmB2H4qpRdP4+JkNwP59erpwgazIUd2Q2GN6QXxS1kxDwNg1mEeH4yXAYTosPsTCvoH7ksEg7LnBUEHlvd4soS6i+53+ZxnKqQahAYjRsBpEC6YldaUrndDWPALuQQuLulhHcCwmzTVB57DoLapRAoiF7Z8tSE2ZHa6nRzjVy/4Z8B8sLFg0ZSnZUD1l0Z5lK/WcdDKDqiwFosxS5yijm2tK48hKAcZnWp7yAI0XImTvS+RYOrwVAjS68DlG36OIUNBLz5FjzTrm1v4Gd12uM0SnOvgtNjhX5+MWJC2CHUbxGIkvN7DRz033BoTM9LklLnm0jkIvvlBNzVbD9gYrVDDIBtQ+Ee2VKhwyAuuzOIxj/68x16jOrz1bA80AVrwSZqKFJEwAQywvsZrvhO7mRuN3I2M1y49m6b6BLciVP7eG1f+CephhU4GS3QXgcAU1V5f2yP5190z1olPA4go4hQ6xWRedatyqtPAskshuTM7+16VlnFGhdCbk6fCJPRQhR+UJuPgspfvIdkCyDYhSOYHP9yBC6mseboMnm0lE91XfAoPW/PIA+YTEmut/uJvhazM2uLQAHE0jgXpTk0c9tEwm8h3Izrz/ytMz8aydwPTSjVCji8BdwT7vQKiOciXp06uIvkvhX8RmxTGVZT5wawwKkWy2NHulgtvKoY6JNbK+aUZwl1ZFw+cEgvVRitOjLXNFG6zeuWloR4gF+uGzLh8r4tlIXjBL/E3LK6Cz5l6onbp26veNqdurHzbKCki/+rWRGByH+gm2u3fOBdQl4Ppa/qmMNE9GMLlK5ZXo0W9lOwlzwVBrdOyYIHEPtPAj80UNNWmjYm9zQthZWfdX4MdoknsEjjOR+dAE9srd84PW7GQNvjqRUpRjNMyn+683/b6CSAulhT8NbLau6bu9WFEm6LW0Try2arqEF8EB30R4Dv6Afi8N5CZny4U56IiX84r/TFVVC1aHPOpCJM56qk/LLB22LA6Uyzzc+0t5UNIbob1XC7H+8mfjxJN+Mcl+6nsSkFYzP7UKQl7jlDmO7OC6jA5aaEpQlSbYPbhe2PMGnm7riT9CpCgd4OPRySNOnUq0lbWsGxTOY0EtZx9z7azPxnmQnf0d2dJuWGFu4iZGDD4HXdJfh3a8Jf+skjx0SYLHjgcHatgyVz2VGEwA62SaTpm3QhNcD1RoEgFRjvgn052zwLl2CWtrANvjNATCtzWWrZBkEBwxTr9JzJ6oJ7wLRrp/+kol9xNXHMXxk9T+DbbPjazf8fxLu5seDiXjEF+UlqNpwix6TLKcHf8Z3R+PR008nQ9oaBQI4TyKSZLdB51dnepgotr9rx/YVOeqcx54+qX+A2VjnpI4oylOx5nJMmuEV5YCa8ugEH/lpyoTjR7jivq7q8YOpI0lj7cKoHDLdQIP/552B/d3jl5sm3RN7Eqlm6REQoBF2Jx90lk5mp5Itr9r8bBt5CSrK3KFuxJS5Up3gvKRdLnJJzPIOmGL1x7j1hhn/BPPMHLk35H0L3ikEbv34bf/vIMruvZPEwqApoD4y/F+JebrzF06CUNjZNRYThhB+lUBZvKv7jMOeRX6ITXk+tNYtZ5I3nwI/ScXV1Cin6vuqEKDKikLxbdaju0ph8oAKmqKxb/7HRWMcI2d+pK+RzbfiezjgLU1QbVqr9v7SYIjLxhvnw/4PZoaSxo7hTcP592OQhoZbLyBmP+hSNm3R1M6cp0CalAjNFl3HnPLrDSiqQnwjrXJ6+HpybPMzicSIvkq0T+otjBT6NAeOkGoAD4iIkG4+1mI26MevIOYXrCUhdzIft022TTPzNIys+Ft3Kx7y4kjNGuMEz/pua2J54XsMpGblzPHolw+ItWNQnZJKUHM6RfsvIQKrCcWH6VJ9YzJC4/FuBdaMZs4gWZLxpV5sd0VO6y/sTIhA1O1+j0x1CqwIE8XxwpQKbSdd8onIVFuLLinaZyN4Ly7heDYIT3ZEpzDJM7IvWq9Jdbc765yNh53wYFqadELCtGc/aUPmzK8VOT5QMkYn0FtE/qeMA4f1Y3u1eMNS+kpjOu0U8llqRW7zjMsqpMzI2juQGH0CfKoPyurTvB+UDxDcPHgXDMcJ9jxI41RF4j/vIhTnItlQdCN4AnLLqK7ijKLlTzRBXit6G7K8WYXKSLikmVkaAdutU3SH2Vd1Sy+i3Rfwjf+ylNiwFAiDEFO2GY6TgrRdJ9LHBzoU6MCTOsNOnl53Mlu13iof3VKAb3MSVxcrYS+8tg6Dx7BUAWp0hkGeubH4k4XQRakHOPvBK2tkj320kfe+IT36ryv2itFGHy8pBPglbgRuyUnrsLcbWoMU7JbRBDedFdrYA6YqWqjr8+Z5JJM11qnpueegIRArmQdZSKdk/yyTRJwWLx+QCk4Vew1D8neXxrkvvkUMUDqjcHTR8G9ohRED9K5AmZ2+YU83ojje7+I0ptaYW+t3AhHoUfoKBmcj4IsV6EUxepSOK4IHladE/PzXgM7XbnFSVGcEMirlV4OkWhYwjT+1wey5eBw9cD+fCs+V2GxhD3qBFf0Vb1jZTbeuWHRsoO0eoztM5lW8g6q6P/UxfiKqMRPPZU7NcbMibFnO4mhM6qX7qeN2hZiKdOq2RHEpUZiKsMZ1lw5a406wq20CxiZ2UWikNDBL0+iu6E33uqcFNmO445QRDn8oZTQdtdaCIUBbeQpJgtVKd84MImzjT8I8AfjMBUD88J61oc9QSN3j+iBtngPvsXpyp4XLx9CweOQ9JCuzTUXh5JIGAP86ARbYDDX8Z4e1w3aUBD2cf1Uv/XgVXUS+qkfFTcGNIVecCLrgkwIGkae+olHkoBcmXoePISA8Lb2nTfZ53f9PnFGT8p+W090y8KLiS7My33zjmz/hGiQQbL+fq969CAq3EPC196nqnt/anLLBnXPSTMcRi/4BpvfrDuVt0Pea9Pgb+40Pntu3Wphv03dJEScoVTV8wRXXpiRYKIOB6kigKrKCyDqFpUgHRJp/WJl5cDYqF6fbYzkmDpPyC3kAAAgt3bL6Xk39bw2pxVdpBuDLvKruAnbWx6GCYcL4bTjVU4e1HNrc7Ysd7Ms8z73BX4zStQA6xYo6TuCotdh3gI5YNY/73geJLL3iuPeWMz0CIVEMMQjgvLmgrBa+E9seXvkRVBPcWr1X6mgkL+DNN85th+a8H0BDFIAkeUht/TxJHzM5EmvPXlE/bkUnMy0/jEYSPUNTLve8VQfaT6oJohEzfqKjB3edOlJ/8I7g5PLjRxONtY3OEVU463GrRrWWi/L+CULyFU5UhREB0zajlPsNskhc8898EoelxJTIN5R7KJXwEn5lxYGY3vmxx0/KtG3AbWu0wT/i7fzYDX+1pfYNnFeggUs4GDRgyQbukatY9Bomtr5ajzklnWaGbIeRv+CCmDsJV0/smoivdbBhbKn9G7ICO3A9PGS11s5DuMgIFCZ9dODTEnzkrbgfI7TNj36CLYU/pg6VdfmOvg9zxHnO7+6m0gUUcb2/q6ii+v6ltN4sisFd7OPfMd+0fbbotrcsMuMI7RoQpKeDzF4w3bfKGHWqaDX6sMAu5Tf3xDWkJC/frFXr30WmMhhn+phbkWDK+5bDmYletWYAqDVmmmxK9hw1rO4Z2XsNdOatKb5w4IPffHMJPKDQmAAzAoco2wdr416zPOQMvyVY6oZGGxrl1fHmeRFY3m7Whgd97ebF5yiBD8QT5on52G7Ej3ZrtAGPcYZDlilLjRnOvP2+1bzH4sJbGZ8HeEIMEHUfmHUaKQsX0o6oTAua8kcxJ1YltX9j0Z0MP4ozKTKOknhDBiZe6lpfKgQa0TjsWcoX+TasC528tvgZk0Riw+XK0EDLLCsbrXvxinEEHld7reIwYtQDWK1hNA0KSateyE2CuGtzkMXoDZnD5o5qLDItQGvG6V2OCyF0O4DJ2nWx7iuTABtKN+oY9WXVBdzHcGJzv4rjiZiv0bUJLCGs1TWLR336O0bcGSbtb3MZ99eIM/2zaYWRlSlD9R7TJMNX8TZK0Qp5HPBP5VwHBFTRAVgtW0DEFQOr5bhMh5V90ucCOvY+Cc2SWTCV3NmZbNvmnGsTGUM4nCEjIudyg7vCP7GWG3Jqj/h/pV2Rmf+7nx6xRA+kg7UTlFAL/pbv7oQ2tBrAb+5Utsf5RMfkJ062SGzEzcAQI8lQ8XtvW46Mua19P/9mUGg27gc2yXs181m+1GU2PzhFPTEHPr9pulQXjXVoVfrnqcuT/XEfwnKhlqfA4WTNXI73E+/Bcslf5oOm8TZguxtKV0GDkN5g3/2bneok3MuDQnUvdbo9g+yAUKpRGt9duaWI2cg4gT1g7KIPctJ8h6Urjqw+Oi/K6FmiFqMq9LxJxF4/pHEg4Yz1IFzOo7KjVoy3NyNzfXQ3qQzKg3PA0Nf71QqQa9ZOiSSg7jCWcWp99AJDCRSOuvipBGYBn49pMGXaJwSwBWxjUYG3eEyju6t3uSjcVKKzlzJj1BNT12O3X1Mc6uhmQ1a4130kK3hGsAB5xPgmvRIORxI6sYYKKsE2jFOeXMXb81ecf6Yz/TEIkUgFFhoGxeYTQng2c0SVYyCYjqCqPq9M3Igmv6dmovGC+7KV0veS9gZRrRV3mkFUXA3U9KawPFpjbfSNizEdbO0WGlfCjK15RIXnc3xBkzxjfPvpgcvExqIzTZZYggClo4C9xIismpABHWDgnn4IZciuo/CBkxGremE8UbGtDz4F1YuxVH023Fhswh6Qc3099UsaeiAAilqB1XkLeMvUg0Bu4E3mg1ZpMUQpQ87U7SNtgRQuKK1fhRxslkEjwYjJuF/mRB0faq+em1VPu+LiEKbUeN5LSUxcw3WRFklYrV5tnUgOkk/ujc4NNv2bMakn8wIuJKqtJ9BbqudHbxqBkfkm4+radVm8jIsyzIj4OM6FeQTfEqvTUM4p2kCpeWjLvBRhhJ4bOCB3f/92eyjrWRXI4yyM6Ppd0fP/zQ+E9arE9uA8kGXt9xozyPfaanRfICPoLnSJP16ntUMP2jys2mFOR01Fe6x/eainJoGlAAE4HrLXd44iTPFQsh29mCUUgOE4i6S3Ah0T/QFjww2BL7YbshncDkTsT29uH2/YKaT1du8rCAkgT+GmVRfw0FsXrYZHt5550Dy5W3uFdHshdCm5evRrHT8qht/U/OJ1mBYxCXJj+LqkSbK/pp2aGoBbR87N34CvHnch0HUW6zNBx06CnOrU5uCE39KaKpdEe6AnyP9tAeXJgAgXLwGUqFocoHmzbkEQr7ZTza0DaJ4kaNweemtGchm0mtJzcJPYG3JCMus3gMUi36C7+K+h88Iypt0fi/ogPsRHkyzXJbxTCHPP2xgG+aIhl+5PYghpM/7FU3p6oTt9CqWTotIn/vyHrSYqvWU49iBG+AWs9PzL3OWEykggvG6L3yKF/bUpwreBu3jlunMTMCD94rPruRBaT5qxOSKLa9qcx5Abb2KFw4Oks771mozKjJK32YpI+hvqLzKreKSwvXQhzr8jWklf2xAzQEFTZ+/yYIwUSGGj/aNSrb0CEIRvM6ZXB1fejbwbIGKHS9oOIzBqB0QhTKW8Jw14sdgsWKR9J/4Wot6ohFkgM9zrZz2WgevHCj8IIx6nbWNZIYm09oSHdXGDvjzgb21GpkvAF4zyprpFSAWAW0IklifrfnNlDfOpvV0u77FwVzCQrrtRlrXHC1uW8GVgWnj5c9eXEgHvXB4PKh9lPmVkN/UjSpDuHJo85S0FQWmLigeNg1WKZzzGxvipmqyAh1mqH9gFjIGduTW1EJvwYsr2eHtC2TbVDAlRGAgg78lWtW85TXiFHETGdWkxK3FVbZr1ywB5wpT8RWrFy/ITYKnLZlYa6Ocy6KAXyVqQKff8wRConZQsoMzgTNnr08+jb6hQluyHKWS3n7O/OI0aty16RcDrysQK2TWhwxO3Ft3HrjryXK1I2d/RakWQhLzW1t0bk03RvNWbjCbxZyrOB60SXclnxrE8fLgIP1E/0J7HFVuRYC5YAWO9TlBZ4xCjuTBxWUSwg9e/za/D6qm2hyS8MWdsJHISfOJlalZWzwSJ+snFQG272y+6zy31jvYj19Cryc54yfZ2WdbFQxBZStGPocAIfDBtquzsmZsw1RnlHYKKflmHG6FFbfeErxFqyxR19hr1E27dK00kbIyy9mXrSbke9Mx7EZa9c+wa3InNgk6/x4z6+un2U79dFhUx+1osuii14/zM0iY3iv3aNZOgPFvLVRQTJIn/DCAgYp4cd8AbFinFvEK0Xc8OuXbUxyG/7T4kZ2+fVHd8oKmpUuyIoGBLcMli2j3JMumoJxxWKKHQaZAWGAkFapqtXg2svUG4+IFi0UB2eFJjedO2eXnzDyUjJNk2EbA9UwipxGHwN77X6CT/1SSaehU9TMr9fhPuPRhexz65bcCaKZUXmT5RAfrQXZCevH8kRZBJwAq2dzUVwee+C7PPZ8ibnfS78r22RbsV4Da1uiY+LrxbewyfIA6g09fJOTEGl1LmROvP04CJsCDv2f1+2YeyYas7jSUTeSNd/jeNsigwLzScbSchvxqmD7DnOSxly8LIOtdjuTXBNR7gJVwX/G6y6Ritw/sHeSNmJc2O3zZ1YZValfIezS5h3KuzlL2mUNjn2nywJzhr2eId4bAI24gX+j7m/oBN2Qwx3VQZn++q78/x+cce3FY0SVQeGIC/Af4ewZ8KbFVurLcMYbUJr1Gz0d8PGsRc6I9T5FnD6/MJq5QtqD0izRdaBLAa3JVUH7FxurGNhskNtAuJoYb4z5TR//a3yuEcDtca3+h+28YNsfXFwR7P3vZsPZHxisM0oLjx8DdFzW8mDC2PNlgK8xsDH1xGQcQ7YbP1TttIZwPDPnsI6/IDPvsHs6FgUvHB7iU76LCCgFiQx2CFVCRsQlIvxuF/PvBOXd4FA83qM/VT66C5KUiXHMLCgEeFiRQIMQDQdkX9pMPb6LShb/kuiqxUtN5vKIj7tdrB8cxiawviPTvfOSa3Ij6oNjbmpdzeitufCagtNUlhhRpOS3TkBtAjIjHM/PnwfDYvLAdsLv7ONCmyhbI5YFjTUO7Ax7LiI3GFLh++jKCbV1WsOVELNA+lQy+4xYCRANqDwwRzYnLcSQBmxsJUC187ar3FBl2Yr6redugBZwd88JijK8UYXCJeX9kNiRJ6G28HJuwP34ZdrJH96qat9epYL6cAtwGnYZn9eBU1ptOqllqwylEY1sCULia9suGcyhnDB91sb1Y5ZPDtaQx1Ju4TOsVKgYgMFdsasXQmy7zjtGNI2/WdMxMZrr1mA06G18yIsn/i2ze60ug474dZyz3DlO8vWMTRNflzKHX5vQqYVcqBAMs1pci5auQZJpsymJJ4POAxhsDoAtb48Dxj5joqEN0V7EDs5d5HQzQctZTubp3DbSzZ2HS5HR6X/KP7YhkCIDHZLg6Ojl2jegPAYwmH4iFzKckHKkBafBQOZlapsfi5u+TRzewc8MzWL8xOj/cCtLRRkCGOQ0BS40xYnXdQG1IzvIidSWoDKaxQ5BF+lxuAGAxff+rAjceW9m3+YSCZrwDbCjxz5QPUfzSFmY5lljT92WVwBMa5G8ahiAurE6WSDeWzqsnLHKPXptn68sYYdGkvqtGs19qYU/u52nUU9xFl2KyYpQz3bkqn5E2/zqhI0ptmGruBksbLHjTMuofE6rNSaZPUJYiWwIZ95Z4jtAXO2b8SDpAjSV09wXV754/phCYHaDhFHDOVgMK+cP1PInTQUt65R/oLHGuZyyBFEWHXXMQkK/lGWUr6CUIOzdfQz5l8mKcAyVwDvfmvYu1U76KyTTPWekRVnNq0dzWtaY3FePXGOPciN9aTyGf6wXUW5J2oDHrNxNcIql3x+dT/g92FeuwF7i3UtCxNoc+phwF4HnyBMx8/uZSXFmyoOp+zdJ/H0r1vUHicvf3GdlW+XG0ei9O9pyE83H0lskrHns/+J37D9jELOb/ApbAgF9C8WER/51OBhC5L/JaYPy6xUTPqGJIkFHSVjso+57+Hk6hBEe28hUQxla/7DnRiA+e8zrGLekaHuI/1OLDmzUOZhLcGtEERAuTFUZAA2ZKdnB5dmmgieQJLgfTBXdY92t/wh0IbVTzRqjUmw6nVr1r8pfX/CdqyKEYo9Oa/+kHy+DPAOWrHjaZQh8xtr1utScy1bx7BzivYssqXnyzPQgduYdCQknhsWnqht2LP4LSxCnGKssu0q+myr2COrJMLXgH55qXjQLKNUPsJMxF1E7TZKJAF2fLKcy1Iiwrr2tonjNAEwkjoZeb/tD+lMYMWg9XvtCn46x3NE9W0EIFBM43FnpbDgx23ply2Dyfb4hFshoGPM5w2ggCxkohKAP6bO+RySK/Ro/MQj3QcqQWu5zHhvNuvPOEcE66DGj/mVdIV95s4u/0w5fy1vdZ0oVt0LOx0NNWaL3miYnwUhKS2gBChAKiefpnvXKn2QFB9u8SxSLz89D/rS6juFoN3+aX2ZWzonltRASmPb/WC+uxr12Sc/1UO9W8D3AZwNfmIcLWpLh//dTEGO2lkloTPVVcyYMl+rmdYsitBPnrIlPF/bryQEf6DTpbHDGXOi0eD/t2EuQyy94CkWqpBZwQyHZThfvSKmWclytn03rJ3u0f3HGHZNNpxVyk1VrLDnnEbSLIAAA="><span>Tap to zoom</span></div><h2>Ancient Cask</h2><div class="wk-grid"><div class="wk-card"><em>Requirement</em><h3>Ancient Aging skill</h3><p>The Ancient Cask only works if you have the Ancient Aging farming skill.</p></div><div class="wk-card"><em>Upgrade</em><h3>Inserter</h3><p>Halves time for identical items. Trader: 16 Truffle Oil and 1 Double-Aged Ancient Cider. Inserted items must be the same, even if they take the same time.</p></div></div><div class="wk-box">Double-aged value is the base value x 16 for wine. Profit per day is the value gained divided by the days it takes.</div><h2>Wine, cider and cheese</h2><div class="wk-tw"><table class="wk-tbl"><thead><tr><th>Good</th><th>Base value</th><th>Aged value</th><th>Aging days</th><th>Aged profit/day</th><th>Double-aged value</th><th>Ancient days</th><th>Ancient profit/day</th></tr></thead><tbody><tr><td>Cristel Wine</td><td>576</td><td>2,304</td><td>10</td><td>172.8</td><td>9,216</td><td>20</td><td>345.6</td></tr><tr><td>Bottle of &#x27;Creepers Crush&#x27;</td><td>336</td><td>1,344</td><td>10</td><td>100.8</td><td>5,376</td><td>20</td><td>201.6</td></tr><tr><td>Bottle of &#x27;Villagers Fright&#x27;</td><td>384</td><td>1,536</td><td>10</td><td>115.2</td><td>6,144</td><td>20</td><td>230.4</td></tr><tr><td>Sun-kissed Wine</td><td>1,440</td><td>5,760</td><td>10</td><td>432.0</td><td>23,040</td><td>20</td><td>864.0</td></tr><tr><td>Mead</td><td>576</td><td>2,304</td><td>10</td><td>172.8</td><td>9,216</td><td>20</td><td>345.6</td></tr><tr><td>Bottle of &#x27;Mojang Noir&#x27;</td><td>480</td><td>1,920</td><td>10</td><td>144.0</td><td>7,680</td><td>20</td><td>288.0</td></tr><tr><td>Eiswein</td><td>1,824</td><td>7,296</td><td>10</td><td>547.2</td><td>29,184</td><td>20</td><td>1,094.4</td></tr><tr><td>Bolvar Wine</td><td>504</td><td>2,016</td><td>10</td><td>151.2</td><td>8,064</td><td>20</td><td>302.4</td></tr><tr><td>Good Catawba</td><td>504</td><td>2,016</td><td>10</td><td>151.2</td><td>8,064</td><td>20</td><td>302.4</td></tr><tr><td>Cherry Wine</td><td>432</td><td>1,728</td><td>10</td><td>129.6</td><td>6,912</td><td>20</td><td>259.2</td></tr><tr><td>Magnetic Wine</td><td>384</td><td>1,536</td><td>10</td><td>115.2</td><td>6,144</td><td>20</td><td>230.4</td></tr><tr><td>Chorus Wine</td><td>480</td><td>1,920</td><td>10</td><td>144.0</td><td>7,680</td><td>20</td><td>288.0</td></tr><tr><td>Noir Wine</td><td>1,440</td><td>5,760</td><td>10</td><td>432.0</td><td>23,040</td><td>20</td><td>864.0</td></tr><tr><td>Solaris Wine</td><td>384</td><td>1,536</td><td>10</td><td>115.2</td><td>6,144</td><td>20</td><td>230.4</td></tr><tr><td>Clark Wine</td><td>480</td><td>1,920</td><td>10</td><td>144.0</td><td>7,680</td><td>20</td><td>288.0</td></tr><tr><td>Chenet Wine</td><td>1,056</td><td>4,224</td><td>10</td><td>316.8</td><td>16,896</td><td>20</td><td>633.6</td></tr><tr><td>Kelp Cider</td><td>1,260</td><td>5,040</td><td>10</td><td>378.0</td><td>20,160</td><td>20</td><td>756.0</td></tr><tr><td>Apple Wine</td><td>384</td><td>1,536</td><td>10</td><td>115.2</td><td>6,144</td><td>20</td><td>230.4</td></tr><tr><td>Cider</td><td>2,592</td><td>10,368</td><td>10</td><td>777.6</td><td>41,472</td><td>20</td><td>1,555.2</td></tr><tr><td>Red Wine</td><td>336</td><td>1,344</td><td>10</td><td>100.8</td><td>5,376</td><td>20</td><td>201.6</td></tr><tr><td>Forks of Blue</td><td>576</td><td>2,304</td><td>10</td><td>172.8</td><td>9,216</td><td>20</td><td>345.6</td></tr><tr><td>Jo&#x27;s Special Mixture</td><td>1,632</td><td>6,528</td><td>10</td><td>489.6</td><td>26,112</td><td>20</td><td>979.2</td></tr><tr><td>Blazewine Pinot</td><td>2,208</td><td>8,832</td><td>10</td><td>662.4</td><td>35,328</td><td>20</td><td>1,324.8</td></tr><tr><td>Iridium Nectar</td><td>4,384</td><td>17,536</td><td>10</td><td>1,315.2</td><td>70,144</td><td>20</td><td>2,630.4</td></tr><tr><td>Lava Fizz</td><td>1,200</td><td>4,800</td><td>10</td><td>360.0</td><td>19,200</td><td>20</td><td>720.0</td></tr><tr><td>Nether Fizz</td><td>1,400</td><td>5,600</td><td>10</td><td>420.0</td><td>22,400</td><td>20</td><td>840.0</td></tr><tr><td>Stal Wine</td><td>600</td><td>2,400</td><td>10</td><td>180.0</td><td>9,600</td><td>20</td><td>360.0</td></tr><tr><td>Jellie Wine</td><td>6,048</td><td>24,192</td><td>10</td><td>1,814.4</td><td>96,768</td><td>20</td><td>3,628.8</td></tr><tr><td>Dewy Star</td><td>2,688</td><td>10,752</td><td>10</td><td>806.4</td><td>43,008</td><td>20</td><td>1,612.8</td></tr><tr><td>Ancient Vespertine</td><td>1,824</td><td>7,296</td><td>10</td><td>547.2</td><td>29,184</td><td>20</td><td>1,094.4</td></tr><tr><td>Nutty Basil</td><td>624</td><td>2,496</td><td>10</td><td>187.2</td><td>9,984</td><td>20</td><td>374.4</td></tr><tr><td>Mana King</td><td>3,296</td><td>13,184</td><td>10</td><td>988.8</td><td>52,736</td><td>20</td><td>1,977.6</td></tr><tr><td>Laputa Franc</td><td>3,648</td><td>14,592</td><td>10</td><td>1,094.4</td><td>58,368</td><td>20</td><td>2,188.8</td></tr><tr><td>Mellohi Wine</td><td>4,384</td><td>17,536</td><td>10</td><td>1,315.2</td><td>70,144</td><td>20</td><td>2,630.4</td></tr><tr><td>Miss Lilitus Wine</td><td>1,824</td><td>7,296</td><td>10</td><td>547.2</td><td>29,184</td><td>20</td><td>1,094.4</td></tr><tr><td>Ghastly Grenache</td><td>480</td><td>1,920</td><td>10</td><td>144.0</td><td>7,680</td><td>20</td><td>288.0</td></tr><tr><td>Ancient Cider</td><td>2,112</td><td>8,448</td><td>10</td><td>633.6</td><td>33,792</td><td>20</td><td>1,267.2</td></tr><tr><td>Improved Lava Fizz</td><td>1,000</td><td>4,000</td><td>8</td><td>375.0</td><td>16,000</td><td>18</td><td>666.7</td></tr><tr><td>Improved Nether Fizz</td><td>1,400</td><td>5,600</td><td>8</td><td>525.0</td><td>22,400</td><td>18</td><td>933.3</td></tr><tr><td>Violet Moon</td><td>1,488</td><td>5,952</td><td>5</td><td>892.8</td><td>23,808</td><td>10</td><td>1,785.6</td></tr><tr><td>Sparkling Le Roy</td><td>2,872</td><td>11,488</td><td>5</td><td>1,723.2</td><td>45,952</td><td>10</td><td>3,446.4</td></tr><tr><td>Strad Wine</td><td>336</td><td>1,344</td><td>-</td><td>-</td><td>5,376</td><td>20</td><td>201.6</td></tr><tr><td>Aegis Wine</td><td>1,056</td><td>4,224</td><td>-</td><td>-</td><td>16,896</td><td>20</td><td>633.6</td></tr><tr><td>Sheep Cheese Wheel</td><td>48</td><td>144</td><td>3</td><td>32.0</td><td>432</td><td>13</td><td>22.2</td></tr><tr><td>Cheese Wheel</td><td>96</td><td>288</td><td>3</td><td>64.0</td><td>864</td><td>13</td><td>44.3</td></tr><tr><td>Goat Cheese Wheel</td><td>576</td><td>1,728</td><td>3</td><td>384.0</td><td>5,184</td><td>13</td><td>265.8</td></tr><tr><td>Warped Cheese Wheel</td><td>576</td><td>1,728</td><td>3</td><td>384.0</td><td>5,184</td><td>13</td><td>265.8</td></tr><tr><td>Grain Cheese Wheel</td><td>132</td><td>396</td><td>3</td><td>88.0</td><td>1,188</td><td>13</td><td>60.9</td></tr><tr><td>Buffalo Cheese Wheel</td><td>384</td><td>1,152</td><td>3</td><td>256.0</td><td>3,456</td><td>13</td><td>177.2</td></tr><tr><td>Amethyst Cheese Wheel</td><td>640</td><td>1,920</td><td>3</td><td>426.7</td><td>5,760</td><td>13</td><td>295.4</td></tr><tr><td>Tri-Bull Cheese Wheel</td><td>1,152</td><td>3,456</td><td>3</td><td>768.0</td><td>10,368</td><td>13</td><td>531.7</td></tr></tbody></table></div><p class="wk-note">Values are computed from the wiki formulas, so small rounding differences are possible. Strad Wine and Aegis Wine are only listed for the Ancient Cask on the wiki.</p><h2>Beers and others</h2><p class="wk-note" style="margin:0 0 12px">Double-age times in days. The wiki lists their value as 0.</p><div class="wk-tw"><table class="wk-tbl"><thead><tr><th>Good</th><th>Ancient days</th></tr></thead><tbody><tr><td>Wheat Beer</td><td>13</td></tr><tr><td>Barley Beer</td><td>13</td></tr><tr><td>Hops Beer</td><td>13</td></tr><tr><td>London Beer</td><td>13</td></tr><tr><td>Dark Brew</td><td>16</td></tr><tr><td>Nettle Beer</td><td>13</td></tr><tr><td>Oat Beer</td><td>13</td></tr><tr><td>Haley Beer</td><td>13</td></tr><tr><td>Attunecore Beer</td><td>13</td></tr><tr><td>JoJannik Select</td><td>14</td></tr><tr><td>Lilitu Single Malt</td><td>14</td></tr><tr><td>CristelWalker Original</td><td>14</td></tr><tr><td>Aged MaggoAllan</td><td>14</td></tr><tr><td>Carrasconlabel Heritage</td><td>14</td></tr><tr><td>AK Reserve</td><td>14</td></tr><tr><td>Highland Hearth Signature</td><td>14</td></tr><tr><td>Aged Smokey Reverie</td><td>14</td></tr><tr><td>Jameson Malt Whiskey</td><td>16</td></tr><tr><td>Century Egg</td><td>20</td></tr><tr><td>Energy Drink</td><td>14</td></tr><tr><td>Espresso</td><td>12</td></tr><tr><td>Starcardi</td><td>14</td></tr></tbody></table></div></section>
     </div></div></div>`;
 </script>
-<!--
-The scene pictures use block textures from Minecraft
-
 </body>
 </html>
